@@ -3,6 +3,7 @@ import {
     BrowserRouter, Routes, Route, Navigate, useLocation
 } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import { AppProvider }  from './context/AppContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Sidebar       from './components/Sidebar';
@@ -174,6 +175,7 @@ export default function App() {
                     <PiPProvider>
                         {showSplash && <SplashScreen onDone={handleSplashDone} />}
                         <RootRouter />
+                        <VercelAnalytics />
                     </PiPProvider>
                 </AppProvider>
             </AuthProvider>
